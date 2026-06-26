@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Fetches an employee's TODO list progress and display in a csv file."""
+"""Exports employee TODO list to CSV."""
 import csv
 import requests
 import sys
@@ -13,7 +13,7 @@ if __name__ == "__main__":
             )
     user = requests.get(user_url).json()
     todo = requests.get(todo_url).json()
-    employee_name = user.get("name")
+    username = user.get("username")
 
     filename = "{}.csv".format(employee_id)
     with open(filename, "w", newline = "") as csv_file:
@@ -21,7 +21,7 @@ if __name__ == "__main__":
         for task in todo:
             writer.writerow([
                 employee_id,
-                employee_name,
+                username,
                 task.get("completed"),
                 task.get("title)
           ])
