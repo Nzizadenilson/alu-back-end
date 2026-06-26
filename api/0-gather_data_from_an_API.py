@@ -1,4 +1,5 @@
 #!/usr/bin/python3
+"""Fetches and displays an employee's TODO list progress."""
 import requests
 import sys
 
