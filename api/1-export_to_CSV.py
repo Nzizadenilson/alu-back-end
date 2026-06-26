@@ -23,7 +23,7 @@ if __name__ == "__main__":
                 employee_id,
                 username,
                 task.get("completed"),
-                task.get("title)
-          ])
+                task.get("title")
+            ])
 
 
